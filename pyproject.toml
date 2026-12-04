@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ipapi-is"
+version = "1.0.0"
+description = "Zero-dependency Python client and FastAPI/Flask guard middleware for ipapi.is IP intelligence (VPN, proxy, Tor, datacenter, abuser, reverse DNS, ASN, geolocation, TOON)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "ipapi.is", email = "info@ipapi.is" }]
+requires-python = ">=3.9"
+keywords = [
+  "ipapi",
+  "ipapi.is",
+  "ip-geolocation",
+  "vpn-detection",
+  "proxy-detection",
+  "tor-detection",
+  "threat-intelligence",
+  "fraud-prevention",
+  "fastapi",
+  "flask",
+  "toon",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://ipapi.is/?ref=pypi"
+Documentation = "https://ipapi.is/developers.html?ref=pypi"
+Repository = "https://github.com/NikolaiT/ipapi.is-python"
+
+[tool.setuptools.packages.find]
+include = ["ipapi_is*"]
+
+[tool.setuptools.package-data]
+ipapi_is = ["py.typed"]
