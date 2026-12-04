@@ -7,7 +7,8 @@ name = "ipapi-is"
 version = "1.0.0"
 description = "Zero-dependency Python client and FastAPI/Flask guard middleware for ipapi.is IP intelligence (VPN, proxy, Tor, datacenter, abuser, reverse DNS, ASN, geolocation, TOON)."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "ipapi.is", email = "info@ipapi.is" }]
 requires-python = ">=3.9"
 keywords = [
@@ -26,7 +27,6 @@ keywords = [
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Typing :: Typed",
 ]
