@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import gzip
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import threading
@@ -71,8 +72,13 @@ class _MockApi:
                     out = fixtures.get(q, {"ip": q, "is_vpn": False})
 
                 payload = json.dumps(out).encode()
+                use_gzip = "gzip" in self.headers.get("Accept-Encoding", "").lower() and "ips" in body
+                if use_gzip:
+                    payload = gzip.compress(payload)
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
+                if use_gzip:
+                    self.send_header("Content-Encoding", "gzip")
                 self.end_headers()
                 self.wfile.write(payload)
 
@@ -102,11 +108,11 @@ class TestIpapiClient(unittest.TestCase):
         self.assertEqual(len(self.mock.calls), 1)
         self.assertEqual(self.mock.calls[0]["auth"], "Bearer ro_py_secret")
 
-    def test_lookup_many_chunks_100_and_uses_cache(self) -> None:
-        ips = [f"198.51.100.{i}" for i in range(1, 131)]
+    def test_lookup_many_chunks_1000_and_uses_cache(self) -> None:
+        ips = [f"198.51.{(i // 250) + 1}.{(i % 250) + 1}" for i in range(1030)]
         out = self.client.lookup_many(ips)
-        self.assertEqual(len(out), 130)
-        self.assertEqual([len(c["body"]["ips"]) for c in self.mock.calls], [100, 30])
+        self.assertEqual(len(out), 1030)
+        self.assertEqual([len(c["body"]["ips"]) for c in self.mock.calls], [1000, 30])
         self.client.lookup_many(ips[:5])
         self.assertEqual(len(self.mock.calls), 2)
 

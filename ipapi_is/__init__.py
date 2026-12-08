@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import OrderedDict
 from dataclasses import dataclass, field
+import gzip
 import ipaddress
 import json
 import os
@@ -15,7 +16,7 @@ import urllib.error
 import urllib.request
 
 DEFAULT_API = "https://api.ipapi.is/"
-BULK_LIMIT = 100
+BULK_LIMIT = 1000
 DEFAULT_BLOCK: tuple[str, ...] = ("vpn", "proxy", "tor")
 
 FLAGS: dict[str, str] = {
@@ -156,6 +157,7 @@ class Client:
     def _headers(self) -> dict[str, str]:
         headers = {
             "Content-Type": "application/json",
+            "Accept-Encoding": "gzip",
             "User-Agent": "ipapi-is-python/1.0.0",
         }
         if self.key:
@@ -172,9 +174,15 @@ class Client:
         )
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                return resp.read()
+                raw = resp.read()
+                if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+                    raw = gzip.decompress(raw)
+                return raw
         except urllib.error.HTTPError as exc:
-            raw = exc.read().decode("utf-8", errors="replace")
+            raw_bytes = exc.read()
+            if exc.headers and exc.headers.get("Content-Encoding", "").lower() == "gzip":
+                raw_bytes = gzip.decompress(raw_bytes)
+            raw = raw_bytes.decode("utf-8", errors="replace")
             data = None
             try:
                 data = json.loads(raw)
@@ -236,7 +244,7 @@ class Client:
         return data
 
     def lookup_many(self, ips: Iterable[str]) -> dict[str, dict[str, Any]]:
-        """Look up many IPs or ASNs (up to 100 per API request; requires an API key)."""
+        """Look up many IPs or ASNs (up to 1,000 per API request; requires an API key)."""
         unique = list(dict.fromkeys(normalize(x) for x in ips if normalize(x)))
         out: dict[str, dict[str, Any]] = {}
         missing: list[str] = []

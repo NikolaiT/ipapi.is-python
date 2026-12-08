@@ -20,7 +20,7 @@ print(info["is_vpn"], info["vpn"]["service"])
 # LLM-compact TOON format (~40-60% fewer tokens than JSON)
 toon_text = lookup_raw("8.8.8.8", fmt="toon")
 
-# Bulk lookup (automatically chunked 100 per request + cached)
+# Bulk lookup (automatically chunked 1,000 per request + cached)
 client = Client()
 results = client.lookup_many(["1.1.1.1", "8.8.8.8", "AS15169"])
 
