@@ -158,7 +158,7 @@ class Client:
         headers = {
             "Content-Type": "application/json",
             "Accept-Encoding": "gzip",
-            "User-Agent": "ipapi-is-python/1.0.0",
+            "User-Agent": "ipapi-is-python/1.0.1",
         }
         if self.key:
             headers["Authorization"] = f"Bearer {self.key}"

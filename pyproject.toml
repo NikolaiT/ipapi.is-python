@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ipapi-is"
-version = "1.0.0"
+version = "1.0.1"
 description = "Zero-dependency Python client and FastAPI/Flask guard middleware for ipapi.is IP intelligence (VPN, proxy, Tor, datacenter, abuser, reverse DNS, ASN, geolocation, TOON)."
 readme = "README.md"
 license = "MIT"
